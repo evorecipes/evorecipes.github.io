@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>evorecipes: open-source Julia suite for evolutionary, phylogenetic &amp; phylodynamic modeling</title>
-<meta name="description" content="A guide to the evorecipes Julia ecosystem for evolutionary biology, epidemiological phylodynamics, phylogenetic and phylogeographic inference, and forward-in-time population genetics: Phylodynamics.jl, PhyloInference.jl, and SLiM.jl.">
+<meta name="description" content="An open-source Julia suite for evolutionary biology, epidemiological phylodynamics, phylogenetic and phylogeographic inference, and forward-in-time population genetics: Phylodynamics.jl, PhyloInference.jl, and SLiM.jl.">
 <meta property="og:title" content="evorecipes">
 <meta property="og:description" content="Open-source Julia packages spanning forward-in-time population genetics, mechanistic epidemiological phylodynamics, and Bayesian phylogenetic &amp; phylogeographic inference.">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script>
   // Apply a saved theme before first paint.
   try {
@@ -24,11 +24,11 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#packages">Skip to packages</a>
+<a class="skip" href="#overview">Skip to overview</a>
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="evorecipes home">
+    <a class="brand" href="index.html" aria-label="evorecipes home">
       <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
         <path d="M4 16h6m0 0V9.5h8m-8 6.5v6.5h6m2-13V6.5h8m-8 3v3h8m-10 10V20h10m-10 2.5V25h10" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="26" cy="6.5" r="2" fill="var(--mut)"/>
@@ -39,8 +39,8 @@
       <span>evorecipes</span>
     </a>
     <nav aria-label="Sections">
-      <a href="#guide">Guide</a>
-      <a href="#packages">Packages</a>
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="packages.html">Packages</a>
       <a href="matrix.html">Matrices</a>
       <a href="#install">Install</a>
       <a href="https://github.com/evorecipes">GitHub</a>
@@ -63,60 +63,25 @@
         MAP, and Bayesian phylogenetic and phylogeographic inference.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="#packages">Browse all <span data-stat="julia"></span> Julia packages</a>
-        <a class="btn" href="matrix.html">Scale &amp; Compatibility matrices &rarr;</a>
-        <a class="btn" href="#install">Install packages</a>
+        <a class="btn primary" href="packages.html">Browse <span data-stat="julia"></span> Julia packages &rarr;</a>
+        <a class="btn" href="matrix.html">Scale &amp; Compatibility matrices</a>
+        <a class="btn" href="#install">Install via Registry</a>
       </div>
       <dl class="stats" id="stats"></dl>
     </div>
     <p class="ca-note wrap">Background: a live branching &amp; coalescing genealogy with mutations.</p>
   </section>
 
-  <section id="guide" class="section">
+  <section id="overview" class="section">
     <div class="wrap">
-      <h2>What do you want to do?</h2>
-      <p class="section-lede">Start from the scientific or methodological task. Each answer jumps to the relevant package cards below.</p>
-      <ul class="tasks" id="tasks"></ul>
-    </div>
-  </section>
-
-  <section id="packages" class="section">
-    <div class="wrap">
-      <h2>The packages</h2>
+      <h2>Ecosystem pillars</h2>
       <p class="section-lede">
-        Organized into core evolutionary modeling families. Each card surfaces version,
-        Julia compatibility, license, Quarto vignettes, live documentation, CI status, and weak-dependency extensions.
+        Packages are organized into focused scientific families that compose via Julia weak-dependency extensions.
+        Select any pillar to filter the full catalogue, or click a package pill to inspect its card.
       </p>
-    </div>
-
-    <div class="filters" id="filters">
-      <div class="wrap filters-inner">
-        <label class="search">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span class="sr-only">Search packages</span>
-          <input id="q" type="search" placeholder="Search packages, models, keywords…" autocomplete="off" spellcheck="false">
-          <kbd>/</kbd>
-        </label>
-        <div class="chips" id="family-chips" role="group" aria-label="Filter by family"></div>
-        <div class="chips roles" id="role-chips" role="group" aria-label="Filter by role"></div>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <p class="result-count" id="result-count" aria-live="polite"></p>
-      <div id="families"></div>
-      <div class="empty" id="empty" hidden>
-        <p>No packages match. <button type="button" class="link" id="clear-filters">Clear filters</button></p>
-      </div>
-      <section class="family" id="uncatalogued" hidden>
-        <header class="family-head">
-          <h3>New on GitHub</h3>
-          <p>Public repositories in the organization that this guide has not catalogued yet.</p>
-        </header>
-        <div class="grid" id="uncatalogued-grid"></div>
-      </section>
+      <div class="pillar-grid" id="family-overview"></div>
       <noscript>
-        <p>This catalogue is rendered with JavaScript. You can also browse every repository at
+        <p>Browse every repository directly at
         <a href="https://github.com/orgs/evorecipes/repositories">github.com/evorecipes</a>.</p>
       </noscript>
     </div>
@@ -124,19 +89,31 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="matrix-callout">
-        <div>
-          <p class="eyebrow">Architecture &amp; Compatibility</p>
-          <h2>Scale map &amp; compatibility matrices</h2>
+      <div class="portal-links">
+        <article class="portal-card">
+          <p class="eyebrow">Catalogue &amp; Task Guide</p>
+          <h3>Find the right package</h3>
           <p class="muted">
-            Compare packages across biological scales and workflow stages, inspect Julia version
-            compatibility, CI badges, Quarto vignette counts, and cross-package weak-dependency bridges on a dedicated page.
+            Search across all packages by method, model, or keyword, filter by family or role,
+            or start from a scientific goal in the task guide.
           </p>
-        </div>
-        <div class="callout-actions">
-          <a class="btn primary" href="matrix.html#map">Evolutionary Scale &times; Workflow map</a>
-          <a class="btn" href="matrix.html#compatibility">Compatibility &amp; CI matrix</a>
-        </div>
+          <div class="callout-actions">
+            <a class="btn primary" href="packages.html">Open package catalogue</a>
+            <a class="btn" href="packages.html#guide">Task guide</a>
+          </div>
+        </article>
+        <article class="portal-card">
+          <p class="eyebrow">Architecture &amp; Compatibility</p>
+          <h3>Compare across scales &amp; CI</h3>
+          <p class="muted">
+            Inspect the Evolutionary Scale &times; Workflow Stage map alongside the auto-generated
+            Julia compatibility, license, vignette, CI, and weakdep extension matrix.
+          </p>
+          <div class="callout-actions">
+            <a class="btn primary" href="matrix.html#map">Scale &times; Workflow map</a>
+            <a class="btn" href="matrix.html#compatibility">Compatibility matrix</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -189,8 +166,8 @@ using SLiM</code></pre>
   </div>
 </footer>
 
-<script src="assets/matrix.js"></script>
-<script src="assets/packages.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/matrix.js?v=3"></script>
+<script src="assets/packages.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>

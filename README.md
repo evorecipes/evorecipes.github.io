@@ -8,11 +8,12 @@ It is a static site with no frontend build step. GitHub Pages serves the reposit
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Clean landing page: hero, task guide, searchable package catalogue, matrix callout, and install guide |
+| `index.html` | Compact homepage: hero, high-level ecosystem pillar cards, portal links, and `EvorecipesRegistry` install guide |
+| `packages.html` | Dedicated searchable/filterable package catalogue (supports `?family=`, `?role=`, `?q=`) and task guide |
 | `matrix.html` | Dedicated matrices page: Evolutionary Scale × Workflow map and searchable Compatibility, CI & Weakdep Matrix |
 | `assets/packages.js` | **The catalogue**: families, roles, packages, Scale × Workflow map, and task guide |
 | `assets/matrix.js` | Auto-generated metadata (versions, Julia compat, licenses, vignettes, CI/Docs workflows, OKF wikis, weakdep extensions) |
-| `assets/app.js` | Shared multi-page renderer for both `index.html` and `matrix.html`, filters, and live genealogy animation |
+| `assets/app.js` | Shared multi-page renderer for `index.html`, `packages.html`, and `matrix.html`, filters, and live genealogy animation |
 | `assets/style.css` | Styles, including light and dark themes |
 | `scripts/build_matrix.py` | Regenerates `assets/matrix.js` directly from local `*.jl/Project.toml` checkouts |
 

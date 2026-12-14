@@ -100,7 +100,7 @@
     var target = "#" + anchorId(name);
     var attrs = {
       class: "pkg-link",
-      href: hasCatalogue ? target : "index.html" + target,
+      href: hasCatalogue ? target : "packages.html" + target,
       "data-family": p ? p.family : null,
       title: name,
       text: label,
@@ -245,6 +245,36 @@
         h("figcaption", { text: sm.caption })
       )
     );
+  }
+
+  /* ---------- render family overview (index.html) ---------- */
+  function renderFamilyOverview() {
+    var root = $("family-overview");
+    if (!root) return;
+    var MAX_PILLS = 6;
+    DATA.FAMILIES.forEach(function (f) {
+      var pkgs = DATA.PACKAGES.filter(function (p) { return p.family === f.id; });
+      var pills = h("div", { class: "cell-pills pillar-pills" });
+      pkgs.slice(0, MAX_PILLS).forEach(function (p) {
+        pills.appendChild(pkgLink(p.name, false));
+      });
+      if (pkgs.length > MAX_PILLS) {
+        pills.appendChild(h("span", { class: "badge", text: "+" + (pkgs.length - MAX_PILLS) + " more" }));
+      }
+      var countLabel = pkgs.length + (pkgs.length === 1 ? " package" : " packages");
+      root.appendChild(h("article", { class: "pillar-card", "data-family": f.id },
+        h("div", { class: "pillar-top" },
+          h("span", { class: "pillar-swatch", "aria-hidden": "true" }),
+          h("span", { class: "badge", text: countLabel })
+        ),
+        h("h3", null, f.title),
+        h("p", { class: "blurb", text: f.blurb }),
+        pills,
+        h("div", { class: "pillar-foot" },
+          h("a", { href: "packages.html?family=" + encodeURIComponent(f.id) }, "Explore " + f.short + " \u2192")
+        )
+      ));
+    });
   }
 
   /* ---------- render families & tasks & chips & stats ---------- */
@@ -681,7 +711,21 @@
   }
 
   /* ---------- init ---------- */
+  if (hasCatalogue && window.URLSearchParams) {
+    var params = new URLSearchParams(location.search);
+    var pf = params.get("family");
+    if (pf && DATA.FAMILIES.some(function (f) { return f.id === pf; })) state.family = pf;
+    var pr = params.get("role");
+    if (pr && roleById[pr]) state.role = pr;
+    var pq = params.get("q");
+    if (pq) {
+      state.q = pq;
+      if ($("q")) $("q").value = pq;
+    }
+  }
+
   renderStats();
+  renderFamilyOverview();
   renderScaleMap();
   renderTasks();
   renderChips();

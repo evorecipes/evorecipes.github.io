@@ -157,17 +157,38 @@ code { font-family: var(--mono); font-size: .88em; }
 .back-link a { color: var(--muted); text-decoration: none; font-weight: 500; }
 .back-link a:hover { color: var(--accent); text-decoration: underline; }
 
-/* ---------- Matrix callout on landing page ---------- */
-.matrix-callout {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
-  padding: clamp(22px, 3vw, 30px);
+/* ---------- Landing page: Ecosystem pillars & portal cards ---------- */
+.pillar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.pillar-card {
+  --c: var(--accent);
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 20px 20px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.pillar-card:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); box-shadow: var(--shadow); transform: translateY(-1px); }
+.pillar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pillar-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
+.pillar-card h3 { font-size: 1.2rem; line-height: 1.22; }
+.pillar-card .blurb { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; flex: 1; }
+.pillar-pills { margin-top: 2px; }
+.pillar-foot { padding-top: 10px; border-top: 1px solid var(--line); font-size: .86rem; font-weight: 600; }
+.pillar-foot a { color: var(--c); text-decoration: none; }
+.pillar-foot a:hover { text-decoration: underline; }
+
+.portal-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.portal-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: clamp(20px, 2.8vw, 28px);
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
   box-shadow: var(--shadow);
 }
-.matrix-callout > div:first-child { flex: 1 1 360px; }
-.matrix-callout h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); margin-bottom: 8px; }
-.matrix-callout p:last-child { margin-bottom: 0; max-width: 62ch; }
+.portal-card .eyebrow { margin-bottom: 2px; }
+.portal-card h3 { font-size: 1.35rem; }
+.portal-card p:last-of-type { margin-bottom: 10px; flex: 1; }
 .callout-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.catalogue-section { padding-top: 0; }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(44px, 6.5vw, 76px) 0 0; }
@@ -242,7 +263,7 @@ kbd { font: .72rem var(--mono); padding: 1px 6px; border: 1px solid var(--line);
 @media (max-width: 780px) {
   #hero-evo { opacity: .45; }
   .filters { position: static; }
-  .site-header nav a:not([href="matrix.html"]):not(:last-child) { display: none; }
+  .site-header nav a:not([href="packages.html"]):not([href="matrix.html"]):not(:last-child) { display: none; }
 }
 
 .result-count { color: var(--muted); font-size: .88rem; margin: 18px 0 0; min-height: 1.4em; }
