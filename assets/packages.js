@@ -23,7 +23,9 @@ window.EVORECIPES = {
   /* Public repositories intentionally excluded from the initial portal guide.
    * Remove an entry here and add it to PACKAGES when ready to catalogue it. */
   HIDDEN: [
+    "EvorecipesRegistry",
     "PhyloBenchmarks.jl",
+    "PhyloInterfaces.jl",
   ],
 
   ROLES: [

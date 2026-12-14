@@ -170,9 +170,9 @@
       <div>
         <h2>Installing packages</h2>
         <p>
-          All evorecipes packages can be installed directly from their GitHub repositories using
-          Julia's built-in <code>Pkg</code> manager. <code>Phylodynamics.jl</code> and
-          <code>PhyloInference.jl</code> target <strong>Julia 1.10+</strong>, while
+          Add the <a href="https://github.com/evorecipes/EvorecipesRegistry"><code>EvorecipesRegistry</code></a>
+          once, then install any public evorecipes package by name using Julia's built-in <code>Pkg</code> manager.
+          <code>Phylodynamics.jl</code> and <code>PhyloInference.jl</code> target <strong>Julia 1.10+</strong>, while
           <code>SLiM.jl</code> targets <strong>Julia 1.12+</strong>.
         </p>
         <p>
@@ -183,12 +183,10 @@
       </div>
       <div class="install-stack">
         <div class="code">
-          <div class="code-head"><span>Phylodynamics + PhyloInference (Julia 1.10+)</span><button type="button" class="copy" data-copy-from="install-phylo">Copy</button></div>
+          <div class="code-head"><span>EvorecipesRegistry + Phylodynamics &amp; PhyloInference (Julia 1.10+)</span><button type="button" class="copy" data-copy-from="install-phylo">Copy</button></div>
 <pre id="install-phylo"><code>using Pkg
-Pkg.add([
-    PackageSpec(url="https://github.com/evorecipes/Phylodynamics.jl"),
-    PackageSpec(url="https://github.com/evorecipes/PhyloInference.jl"),
-])
+Pkg.Registry.add(url="https://github.com/evorecipes/EvorecipesRegistry.git")
+Pkg.add(["Phylodynamics", "PhyloInference"])
 
 using Phylodynamics, PhyloInference  # activates PhyloInferencePhylodynamicsExt</code></pre>
         </div>
