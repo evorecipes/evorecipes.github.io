@@ -337,26 +337,7 @@
   }
 
   function renderStats() {
-    var juliaPkgs = DATA.PACKAGES.filter(isJuliaPkg);
-    var nJulia = juliaPkgs.length;
-    var docs = juliaPkgs.filter(function (p) { return p.docs; }).length;
-    var mKeys = Object.keys(MATRIX);
-    var vignettes = mKeys.reduce(function (acc, k) { return acc + (MATRIX[k].vignettes || 0); }, 0);
-    var weakdeps = mKeys.reduce(function (acc, k) {
-      return acc + (MATRIX[k].ecoWeak ? MATRIX[k].ecoWeak.length : 0) + (MATRIX[k].extWeak ? MATRIX[k].extWeak.length : 0);
-    }, 0);
-    var stats = [
-      [nJulia, "Julia packages"],
-      [docs + "/" + nJulia, "live online manuals"],
-      [vignettes, "Quarto vignettes"],
-      [weakdeps, "weakdep extensions"],
-    ];
-    var dl = $("stats");
-    if (dl) {
-      stats.forEach(function (s) {
-        dl.appendChild(h("div", null, h("dt", { text: s[1] }), h("dd", { text: String(s[0]) })));
-      });
-    }
+    var nJulia = DATA.PACKAGES.filter(isJuliaPkg).length;
     document.querySelectorAll('[data-stat="julia"]').forEach(function (el) { el.textContent = String(nJulia); });
     document.querySelectorAll('[data-stat="packages"]').forEach(function (el) { el.textContent = String(DATA.PACKAGES.length); });
   }

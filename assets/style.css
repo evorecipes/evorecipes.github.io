@@ -143,10 +143,6 @@ code { font-family: var(--mono); font-size: .88em; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover { filter: brightness(1.08); }
-.stats { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 40px 0 0; }
-.stats div { display: flex; flex-direction: column-reverse; }
-.stats dt { font-size: .8rem; color: var(--muted); }
-.stats dd { margin: 0; font: 600 2rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
 .ca-note { position: relative; font-size: .72rem; color: var(--muted); text-align: right; margin-bottom: 10px; opacity: .82; }
 
 /* ---------- Subpage header (matrix.html) ---------- */
