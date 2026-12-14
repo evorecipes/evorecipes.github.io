@@ -12,7 +12,8 @@
   var roleById = {};
   DATA.ROLES.forEach(function (r, i) { roleById[r.id] = { label: r.label, order: i, hint: r.hint }; });
 
-  var state = { q: "", family: null, role: null, matrixFilter: "all" };
+  var state = { q: "", family: null, role: null, matrixFilter: "all", matrixQ: "" };
+  var hasCatalogue = !!document.getElementById("families");
 
   /* ---------- tiny DOM helpers ---------- */
   function h(tag, attrs) {
@@ -96,18 +97,24 @@
   function pkgLink(name, shortLabel) {
     var p = byName[name];
     var label = shortLabel ? name.replace(/\.jl$/, "") : name;
-    return h("a", {
-      class: "pkg-link", href: "#" + anchorId(name), "data-family": p ? p.family : null,
+    var target = "#" + anchorId(name);
+    var attrs = {
+      class: "pkg-link",
+      href: hasCatalogue ? target : "index.html" + target,
+      "data-family": p ? p.family : null,
       title: name,
-      onclick: function (e) { e.preventDefault(); reveal(name); },
       text: label,
-    });
+    };
+    if (hasCatalogue) {
+      attrs.onclick = function (e) { e.preventDefault(); reveal(name); };
+    }
+    return h("a", attrs);
   }
 
   function reveal(name) {
-    if (!byName[name]) return;
+    if (!byName[name] || !hasCatalogue) return;
     state.q = ""; state.family = null; state.role = null;
-    $("q").value = "";
+    if ($("q")) $("q").value = "";
     applyFilters();
     var el = $(anchorId(name));
     if (!el) return;
@@ -243,6 +250,7 @@
   /* ---------- render families & tasks & chips & stats ---------- */
   function renderFamilies() {
     var root = $("families");
+    if (!root) return;
     DATA.FAMILIES.forEach(function (f) {
       var pkgs = DATA.PACKAGES.filter(function (p) { return p.family === f.id; })
         .sort(function (a, b) { return roleById[a.role].order - roleById[b.role].order; });
@@ -265,6 +273,7 @@
 
   function renderTasks() {
     var ul = $("tasks");
+    if (!ul) return;
     DATA.TASKS.forEach(function (t) {
       var use = h("span", { class: "use" });
       t.use.forEach(function (n) { use.appendChild(pkgLink(n)); });
@@ -274,6 +283,8 @@
 
   function renderChips() {
     var fam = $("family-chips");
+    var roles = $("role-chips");
+    if (!fam || !roles) return;
     function famChip(id, label, n) {
       return h("button", {
         type: "button", class: "chip", "data-family": id, "data-value": id || "", "aria-pressed": id ? "false" : "true",
@@ -286,7 +297,6 @@
       fam.appendChild(famChip(f.id, f.short, n));
     });
 
-    var roles = $("role-chips");
     DATA.ROLES.forEach(function (r) {
       roles.appendChild(h("button", {
         type: "button", class: "chip", "data-value": r.id, "aria-pressed": "false", title: r.hint,
@@ -312,9 +322,11 @@
       [weakdeps, "weakdep extensions"],
     ];
     var dl = $("stats");
-    stats.forEach(function (s) {
-      dl.appendChild(h("div", null, h("dt", { text: s[1] }), h("dd", { text: String(s[0]) })));
-    });
+    if (dl) {
+      stats.forEach(function (s) {
+        dl.appendChild(h("div", null, h("dt", { text: s[1] }), h("dd", { text: String(s[0]) })));
+      });
+    }
     document.querySelectorAll('[data-stat="julia"]').forEach(function (el) { el.textContent = String(nJulia); });
     document.querySelectorAll('[data-stat="packages"]').forEach(function (el) { el.textContent = String(DATA.PACKAGES.length); });
   }
@@ -336,11 +348,18 @@
     function paint() {
       body.textContent = "";
       var active = filters.filter(function (f) { return f.id === state.matrixFilter; })[0] || filters[0];
+      var terms = state.matrixQ.toLowerCase().split(/\s+/).filter(Boolean);
       var shown = 0;
       names.forEach(function (name) {
         var m = MATRIX[name];
         var p = byName[name];
         if (!active.fn(m, name)) return;
+        if (terms.length) {
+          var hay = (name + " " + (m.pkg || "") + " " + (m.license || "") + " " + (m.julia || "") + " " +
+            (m.ecoWeak || []).join(" ") + " " + (m.extWeak || []).join(" ") + " " +
+            (p && p.tags ? p.tags : "")).toLowerCase();
+          if (!terms.every(function (t) { return hay.indexOf(t) !== -1; })) return;
+        }
         shown++;
 
         var ecoCell = h("div", { class: "cell-pills" });
@@ -398,6 +417,10 @@
         onclick: function () { state.matrixFilter = f.id; paint(); },
       }, f.label, h("span", { class: "n", text: String(n) })));
     });
+    var mq = $("matrix-q");
+    if (mq) {
+      mq.addEventListener("input", function () { state.matrixQ = mq.value; paint(); });
+    }
     paint();
   }
 
@@ -415,6 +438,7 @@
   }
 
   function applyFilters() {
+    if (!hasCatalogue) return;
     var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
     DATA.FAMILIES.forEach(function (f) {
@@ -441,6 +465,7 @@
 
   /* ---------- repositories not yet in the catalogue ---------- */
   function checkUncatalogued() {
+    if (!$("uncatalogued-grid") || !$("uncatalogued")) return;
     var KEY = "evorecipes-repos-v1";
     function show(repos) {
       var hidden = DATA.HIDDEN || [];
@@ -668,15 +693,26 @@
   checkUncatalogued();
 
   var q = $("q");
-  q.addEventListener("input", function () { state.q = q.value; applyFilters(); });
-  $("clear-filters").addEventListener("click", function () {
-    state.q = ""; state.family = null; state.role = null; q.value = ""; applyFilters(); q.focus();
-  });
+  var mq = $("matrix-q");
+  var searchBox = q || mq;
+  if (q) {
+    q.addEventListener("input", function () { state.q = q.value; applyFilters(); });
+  }
+  if ($("clear-filters")) {
+    $("clear-filters").addEventListener("click", function () {
+      state.q = ""; state.family = null; state.role = null;
+      if (q) { q.value = ""; q.focus(); }
+      applyFilters();
+    });
+  }
   document.addEventListener("keydown", function (e) {
+    if (!searchBox) return;
     if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && !e.metaKey && !e.ctrlKey) {
-      e.preventDefault(); q.focus();
-    } else if (e.key === "Escape" && document.activeElement === q) {
-      q.value = ""; state.q = ""; applyFilters(); q.blur();
+      e.preventDefault(); searchBox.focus();
+    } else if (e.key === "Escape" && document.activeElement === searchBox) {
+      searchBox.value = "";
+      searchBox.dispatchEvent(new Event("input"));
+      searchBox.blur();
     }
   });
   document.querySelectorAll("[data-copy-from]").forEach(function (btn) {

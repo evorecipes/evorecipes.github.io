@@ -39,10 +39,9 @@
       <span>evorecipes</span>
     </a>
     <nav aria-label="Sections">
-      <a href="#map">Scale map</a>
       <a href="#guide">Guide</a>
       <a href="#packages">Packages</a>
-      <a href="#matrix">Matrix</a>
+      <a href="matrix.html">Matrices</a>
       <a href="#install">Install</a>
       <a href="https://github.com/evorecipes">GitHub</a>
     </nav>
@@ -64,23 +63,13 @@
         MAP, and Bayesian phylogenetic and phylogeographic inference.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="#map">Explore Scale × Workflow map</a>
-        <a class="btn" href="#packages">Browse all <span data-stat="julia"></span> Julia packages</a>
+        <a class="btn primary" href="#packages">Browse all <span data-stat="julia"></span> Julia packages</a>
+        <a class="btn" href="matrix.html">Scale &amp; Compatibility matrices &rarr;</a>
         <a class="btn" href="#install">Install packages</a>
       </div>
       <dl class="stats" id="stats"></dl>
     </div>
     <p class="ca-note wrap">Background: a live branching &amp; coalescing genealogy with mutations.</p>
-  </section>
-
-  <section id="map" class="section">
-    <div class="wrap">
-      <h2>Evolutionary scale × workflow stage</h2>
-      <p class="section-lede">
-        Each package occupies a complementary role across four biological scales and four stages of the evolutionary modeling workflow. Click any package pill to jump straight to its catalogue card.
-      </p>
-      <div id="scale-map" class="scale-map-wrap"></div>
-    </div>
   </section>
 
   <section id="guide" class="section">
@@ -95,7 +84,7 @@
     <div class="wrap">
       <h2>The packages</h2>
       <p class="section-lede">
-        Organized into three core evolutionary modeling pillars. Each card surfaces version,
+        Organized into core evolutionary modeling families. Each card surfaces version,
         Julia compatibility, license, Quarto vignettes, live documentation, CI status, and weak-dependency extensions.
       </p>
     </div>
@@ -133,34 +122,21 @@
     </div>
   </section>
 
-  <section id="matrix" class="section">
+  <section class="section">
     <div class="wrap">
-      <h2>Compatibility, CI &amp; weakdep extension matrix</h2>
-      <p class="section-lede">
-        Auto-generated directly from every package's <code>Project.toml</code>, vignettes, and GitHub Actions workflows.
-        Cross-package bridges and accelerator backends are wired via Julia package extensions so you only pay for what you load.
-      </p>
-      <div class="matrix-controls">
-        <div class="chips" id="matrix-chips" role="group" aria-label="Filter compatibility matrix"></div>
-        <span class="matrix-count muted" id="matrix-count"></span>
-      </div>
-      <div class="matrix-scroll">
-        <table class="matrix-table" id="matrix-table">
-          <thead>
-            <tr>
-              <th>Package</th>
-              <th>Version</th>
-              <th>Julia</th>
-              <th>License</th>
-              <th>Vignettes</th>
-              <th>CI / Docs</th>
-              <th>Manual</th>
-              <th>evorecipes weakdeps</th>
-              <th>External weakdeps</th>
-            </tr>
-          </thead>
-          <tbody id="matrix-body"></tbody>
-        </table>
+      <div class="matrix-callout">
+        <div>
+          <p class="eyebrow">Architecture &amp; Compatibility</p>
+          <h2>Scale map &amp; compatibility matrices</h2>
+          <p class="muted">
+            Compare packages across biological scales and workflow stages, inspect Julia version
+            compatibility, CI badges, Quarto vignette counts, and cross-package weak-dependency bridges on a dedicated page.
+          </p>
+        </div>
+        <div class="callout-actions">
+          <a class="btn primary" href="matrix.html#map">Evolutionary Scale &times; Workflow map</a>
+          <a class="btn" href="matrix.html#compatibility">Compatibility &amp; CI matrix</a>
+        </div>
       </div>
     </div>
   </section>
@@ -170,9 +146,9 @@
       <div>
         <h2>Installing packages</h2>
         <p>
-          Add the <a href="https://github.com/evorecipes/EvorecipesRegistry"><code>EvorecipesRegistry</code></a>
-          once, then install any public evorecipes package by name using Julia's built-in <code>Pkg</code> manager.
-          <code>Phylodynamics.jl</code> and <code>PhyloInference.jl</code> target <strong>Julia 1.10+</strong>, while
+          All evorecipes packages can be installed directly from their GitHub repositories using
+          Julia's built-in <code>Pkg</code> manager. <code>Phylodynamics.jl</code> and
+          <code>PhyloInference.jl</code> target <strong>Julia 1.10+</strong>, while
           <code>SLiM.jl</code> targets <strong>Julia 1.12+</strong>.
         </p>
         <p>
@@ -183,10 +159,12 @@
       </div>
       <div class="install-stack">
         <div class="code">
-          <div class="code-head"><span>EvorecipesRegistry + Phylodynamics &amp; PhyloInference (Julia 1.10+)</span><button type="button" class="copy" data-copy-from="install-phylo">Copy</button></div>
+          <div class="code-head"><span>Phylodynamics + PhyloInference (Julia 1.10+)</span><button type="button" class="copy" data-copy-from="install-phylo">Copy</button></div>
 <pre id="install-phylo"><code>using Pkg
-Pkg.Registry.add(url="https://github.com/evorecipes/EvorecipesRegistry.git")
-Pkg.add(["Phylodynamics", "PhyloInference"])
+Pkg.add([
+    PackageSpec(url="https://github.com/evorecipes/Phylodynamics.jl"),
+    PackageSpec(url="https://github.com/evorecipes/PhyloInference.jl"),
+])
 
 using Phylodynamics, PhyloInference  # activates PhyloInferencePhylodynamicsExt</code></pre>
         </div>
