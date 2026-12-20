@@ -13,27 +13,30 @@ window.EVORECIPES_MATRIX = {
       "BEAGLE",
       "BioSequences",
       "FASTX",
-      "KernelAbstractions"
+      "KernelAbstractions",
+      "MCMCChains"
     ],
     "julia": "1.10",
     "license": "MIT",
     "okfWiki": true,
     "pkg": "PhyloInference",
-    "version": "0.1.0",
-    "vignettes": 8
+    "version": "0.5.0",
+    "vignettes": 11
   },
   "Phylodynamics.jl": {
     "ci": null,
     "docsWorkflow": "docs.yml",
     "ecoDeps": [],
     "ecoWeak": [],
-    "extWeak": [],
+    "extWeak": [
+      "MCMCChains"
+    ],
     "julia": "1.10",
     "license": "MIT",
     "okfWiki": false,
     "pkg": "Phylodynamics",
-    "version": "0.1.0",
-    "vignettes": 10
+    "version": "0.4.2",
+    "vignettes": 11
   },
   "SLiM.jl": {
     "ci": "ci.yml",

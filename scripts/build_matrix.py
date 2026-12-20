@@ -110,6 +110,20 @@ def load_catalogued_names(packages_js_path):
     return set(re.findall(r'name\s*:\s*"([^"]+)"', m.group(1)))
 
 
+def load_existing_matrix(matrix_js_path):
+    if not os.path.isfile(matrix_js_path):
+        return {}
+    with open(matrix_js_path, encoding="utf-8") as f:
+        text = f.read()
+    m = re.search(r"window\.EVORECIPES_MATRIX\s*=\s*(\{.*\})\s*;\s*$", text, re.S)
+    if not m:
+        return {}
+    try:
+        return json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return {}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -117,6 +131,12 @@ def main():
         nargs="?",
         default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")),
         help="Directory containing local *.jl package checkouts",
+    )
+    parser.add_argument(
+        "--extra",
+        action="append",
+        default=[],
+        help="Additional local checkout directory (may be specified as repo=path or path)",
     )
     parser.add_argument(
         "--all",
@@ -129,11 +149,28 @@ def main():
     out_path = os.path.join(site_root, "assets", "matrix.js")
     packages_js = os.path.join(site_root, "assets", "packages.js")
     catalogued = None if args.all else load_catalogued_names(packages_js)
+    existing = load_existing_matrix(out_path)
 
-    raw_pkgs = {}
+    candidates = []
     for pt in sorted(glob.glob(os.path.join(args.workspace, "*.jl", "Project.toml"))):
         repo_dir = os.path.dirname(pt)
-        repo = os.path.basename(repo_dir)
+        candidates.append((os.path.basename(repo_dir), repo_dir, pt))
+
+    for spec in args.extra:
+        if "=" in spec:
+            repo_override, raw_dir = spec.split("=", 1)
+        else:
+            repo_override, raw_dir = None, spec
+        repo_dir = os.path.abspath(raw_dir)
+        pt = os.path.join(repo_dir, "Project.toml")
+        if not os.path.isfile(pt):
+            continue
+        info_tmp = parse_project_toml(pt)
+        repo_name = repo_override or (f"{info_tmp['name']}.jl" if info_tmp["name"] else os.path.basename(repo_dir))
+        candidates.append((repo_name, repo_dir, pt))
+
+    raw_pkgs = {}
+    for repo, repo_dir, pt in candidates:
         if catalogued is not None and repo not in catalogued:
             continue
         info = parse_project_toml(pt)
@@ -144,8 +181,16 @@ def main():
         raw_pkgs[repo] = info
 
     pkg_to_repo = {info["name"]: repo for repo, info in raw_pkgs.items()}
+    for repo, entry in existing.items():
+        if repo not in raw_pkgs and (catalogued is None or repo in catalogued):
+            if "pkg" in entry:
+                pkg_to_repo.setdefault(entry["pkg"], repo)
 
     matrix = {}
+    for repo, entry in sorted(existing.items()):
+        if repo not in raw_pkgs and (catalogued is None or repo in catalogued):
+            matrix[repo] = entry
+
     for repo, info in sorted(raw_pkgs.items()):
         repo_dir = info["repo_dir"]
         eco_deps = sorted(pkg_to_repo[d] for d in info["deps"] if d in pkg_to_repo)
