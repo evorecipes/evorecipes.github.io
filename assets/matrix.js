@@ -20,7 +20,7 @@ window.EVORECIPES_MATRIX = {
     "license": "MIT",
     "okfWiki": true,
     "pkg": "PhyloInference",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "vignettes": 11
   },
   "Phylodynamics.jl": {
@@ -35,7 +35,7 @@ window.EVORECIPES_MATRIX = {
     "license": "MIT",
     "okfWiki": false,
     "pkg": "Phylodynamics",
-    "version": "0.4.2",
+    "version": "0.4.3",
     "vignettes": 11
   },
   "SLiM.jl": {
